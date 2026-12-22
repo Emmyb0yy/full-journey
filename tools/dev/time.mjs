@@ -1,0 +1,3 @@
+import { makeRenderer } from '../gl-node.mjs'; import { baked } from '../baked.mjs'; import { createWorld } from '../../js/world.js'; import { createPost } from '../../js/post.js';
+const w=1920,h=1080,{renderer,read}=makeRenderer(w,h),world=createWorld({fine:true}),post=createPost(renderer);const k=await baked();world.setBody(k.R,k.m,k.stages,k.land);const buf=new Uint8ClampedArray(w*h*4);
+for(const T of [2,20,30,36,42,48,54,62,72,85,91,98,105,112,119,126,136]){const a=Date.now();world.pose(T,T,{aspect:w/h,height:h});const b=Date.now();post.render(world,w,h,{taps:64,seed:1});read(buf);console.log(T,'pose',b-a,'draw',Date.now()-b);} process.exit(0);

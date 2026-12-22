@@ -1,0 +1,15 @@
+{
+  "name": "full-journey",
+  "private": true,
+  "type": "module",
+  "description": "Human development from two cells to birth, built from code. The packages below are only for the check and the video capture; the page itself needs no install.",
+  "scripts": {
+    "check": "node test/story-check.mjs",
+    "video": "xvfb-run -a -s '-screen 0 1280x1024x24' node tools/render-video.mjs"
+  },
+  "devDependencies": {
+    "gl": "10.0.0-rc.3",
+    "@napi-rs/canvas": "^1.2.1",
+    "three": "0.188.0"
+  }
+}

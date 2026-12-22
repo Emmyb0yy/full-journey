@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The full journey, two cells to birth · built in code</title>
+<meta name="description" content="One unbroken camera move through all 38 weeks before birth, from two cells to a newborn, with a week counter. Built in code, with no 3D models, images or audio files.">
+<link rel="stylesheet" href="css/film.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<main id="stage">
+  <h1 class="sr">The full journey, from two cells to birth</h1>
+  <canvas id="gl" aria-label="3D film of a human embryo growing from two cells to birth"></canvas>
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <p id="live" class="sr" aria-live="polite"></p>
+  <div id="bar">
+    <button id="play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+    <div id="track"><input id="seek" type="range" min="0" max="138" step="0.01" value="0" aria-label="Move through the film"><div id="marks"></div></div>
+    <button id="sound" type="button" aria-pressed="false">Sound off</button>
+    <button id="names" type="button" aria-pressed="true">Labels on</button>
+    <button id="about" type="button" aria-expanded="false" aria-controls="facts">Facts</button>
+  </div>
+  <section id="facts" hidden>
+    <button id="closeFacts" type="button" aria-label="Close">Close</button>
+    <h2>What is measured, and what is modelled</h2>
+    <p><b>Two ways to count.</b> The big number counts from fertilization. Doctors count from the last period, about two weeks earlier, so a 40 week pregnancy is a 38 week baby. In a study that timed ovulation, birth came a median of 268 days after it, and healthy pregnancies varied by up to 37 days.</p>
+    <p><b>Measured in people.</b> Median times for two cells (25.8 hours), four, eight, the morula and the blastocyst come from IVF time-lapse. The order of events and the lengths at each age come from embryology references: a heart that starts on day 22, a tube that closes by about day 28, about 3 centimeters at 8 weeks. The head of a term baby is about 94 millimeters wide and the way into the pelvis about 110 by 130.</p>
+    <p><b>Modelled here.</b> Colors, light and speed. The shape of the body at each age, the number of cells drawn, the path of the camera, the pose of the baby, and the soft see-through skin, which stays clearer here than in life. The heart is drawn slower than it beats. Lengths after about week 18 are worked back from crown to heel. A real labor lasts hours, and here it lasts 13 seconds.</p>
+    <p><b>Every birth differs.</b> This one is head first, at term, without help. Many are earlier, later, feet first or by surgery.</p>
+    <p id="src">Sources: Jukic 2013 on the length of pregnancy, a 2024 reference set for embryo timing in Human Reproduction Open, UNSW Embryology for stages and sizes, GLOWM and the MSD Manual on labor, and NICHD on the placenta. Links are in the README.</p>
+  </section>
+  <p id="grow" role="status" hidden></p>
+  <div id="note">Growing the scene…</div>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
